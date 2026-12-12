@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: crash_safe
+      POSTGRES_PASSWORD: crash_safe
+      POSTGRES_DB: crash_safe
+    ports:
+      - "5434:5432"
+    volumes:
+      # Postgres 18 images want the mount here, not at /var/lib/postgresql/data.
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:

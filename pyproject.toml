@@ -1,0 +1,14 @@
+[project]
+name = "crash-safe-agent"
+version = "0.1.0"
+description = "A runner for multi-step AI agents that continues from the last saved step after a crash."
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
