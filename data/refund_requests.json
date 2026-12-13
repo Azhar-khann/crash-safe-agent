@@ -1,0 +1,82 @@
+[
+  {
+    "customer": 1,
+    "name": "Maria Delgado",
+    "order_number": 51630,
+    "paid_cents": 12800,
+    "subject": "Charged twice for order 51630",
+    "body": "Hi Tumblefern,\n\nOn December 2 I ordered a set of cotton bath towels, order 51630. The order total was $64.00, but my bank statement shows two separate charges of $64.00 on the same day, $128.00 in all. I only placed the order once and received one package. Please refund the extra $64.00 to my card.\n\nThanks,\nMaria Delgado"
+  },
+  {
+    "customer": 2,
+    "name": "James Whitaker",
+    "order_number": 51702,
+    "paid_cents": 4800,
+    "subject": "Two glasses missing from my order",
+    "body": "Hello,\n\nI ordered six ribbed drinking glasses at $8.00 each, $48.00 in total (order 51702). The box arrived yesterday with only four glasses inside. The packing slip lists six, and nothing in the box was broken, so it looks like two were never packed. I've already bought replacements locally, so I don't need you to send more. Please refund the $16.00 for the two missing glasses.\n\nBest,\nJames Whitaker"
+  },
+  {
+    "customer": 3,
+    "name": "Ethan Brooks",
+    "order_number": 51810,
+    "paid_cents": 14900,
+    "subject": "Scratch on my new floor lamp",
+    "body": "Hi there,\n\nMy brass floor lamp from order 51810 arrived on Tuesday with a scratch about four inches long down the base. It's easy to see from the couch, which is annoying for a $149.00 lamp. The lamp itself works fine. It's heavy and I've already recycled the box, so I'd rather keep it than send it back. Could you refund part of what I paid to make up for the damage?\n\nThanks,\nEthan Brooks"
+  },
+  {
+    "customer": 4,
+    "name": "Aisha Rahman",
+    "order_number": 51236,
+    "paid_cents": 8950,
+    "subject": "Package marked delivered but never arrived",
+    "body": "Hello Tumblefern,\n\nThe tracking for order 51236, a wool throw blanket, says it was delivered on November 28. Nothing arrived. I've asked my neighbors and the building manager, and checked the mailroom twice, but there's no sign of it. It was meant to be a gift, and the occasion has now passed, so I don't want a replacement. Please refund the full $89.50 I paid.\n\nThank you,\nAisha Rahman"
+  },
+  {
+    "customer": 5,
+    "name": "Kevin O'Brien",
+    "order_number": 50874,
+    "paid_cents": 15500,
+    "subject": "Return received but no refund yet",
+    "body": "Hi,\n\nOrder 50874 was a stoneware dinner set for $120.00 and a linen tablecloth for $35.00. The tablecloth was too small for our table, so I sent it back unused. Your returns page says you received it on November 25, and that refunds take up to seven days. It's been more than two weeks and nothing has come through. Please refund the $35.00 for the tablecloth. I'm keeping the dinner set.\n\nRegards,\nKevin O'Brien"
+  },
+  {
+    "customer": 6,
+    "name": "Nadia Kowalski",
+    "order_number": 51847,
+    "paid_cents": 21000,
+    "subject": "Rug isn't 100% wool as advertised",
+    "body": "Hello,\n\nI bought the 5x7 Harbor rug (order 51847) for $210.00 because the listing said it was 100% wool. The label on the back says 60% wool and 40% polyester. It looks nice and fits our living room, so I'm going to keep it, but I paid a wool price for a blend. I'd like some of my money back for the difference.\n\nBest regards,\nNadia Kowalski"
+  },
+  {
+    "customer": 7,
+    "name": "Sofia Castillo",
+    "order_number": 51755,
+    "paid_cents": 7500,
+    "subject": "Discount code wasn't applied",
+    "body": "Hi Tumblefern,\n\nI used the code WELCOME20 from your newsletter on order 51755. It's supposed to take 20% off your first order. The checkout page accepted the code, but my receipt shows I was charged the full $75.00 for two scented candles and a candle tray, with no discount. Please refund the $15.00 I should have saved.\n\nThanks so much,\nSofia Castillo"
+  },
+  {
+    "customer": 8,
+    "name": "Marcus Bell",
+    "order_number": 51574,
+    "paid_cents": 5295,
+    "subject": "Paid for express shipping, got standard",
+    "body": "Hello,\n\nFor order 51574 I paid $14.95 for express two-day shipping on top of $38.00 for a set of linen napkins, $52.95 in total. I placed the order on December 1 and it arrived on December 9, and the label on the box says standard ground. That's eight days, not two. Please refund the $14.95 I paid for express shipping.\n\nMarcus Bell"
+  },
+  {
+    "customer": 9,
+    "name": "Samuel Greene",
+    "order_number": 51122,
+    "paid_cents": 8600,
+    "subject": "Duvet cover shrank and faded after one wash",
+    "body": "Hi,\n\nWe bought a navy queen duvet cover from you (order 51122) for $86.00 and used it for about three weeks. Then I washed it once, in cold water on a gentle cycle, exactly as the care label says. It shrank so much that it no longer fits our comforter, and the navy faded to a patchy gray. This shouldn't happen after one wash. I'd like my money back.\n\nSamuel Greene"
+  },
+  {
+    "customer": 10,
+    "name": "Linda Park",
+    "order_number": 51519,
+    "paid_cents": 9600,
+    "subject": "Price dropped a week after I bought",
+    "body": "Hello Tumblefern team,\n\nOn November 30 I bought your walnut serving board for $96.00 (order 51519). Six days later, the same board is listed on your site for $72.00. Your price adjustment policy says that if an item's price drops within 14 days of purchase, you'll refund the difference. Please refund the $24.00 difference to my card.\n\nThank you,\nLinda Park"
+  }
+]
