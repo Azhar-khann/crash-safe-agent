@@ -4,11 +4,18 @@ version = "0.1.0"
 description = "A runner for multi-step AI agents that continues from the last saved step after a crash."
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.168.0",
     "psycopg[binary]>=3.2",
     "python-dotenv>=1.0",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.1",
     "pytest>=8.0",
 ]
+
+[tool.pytest.ini_options]
+# Lets tests import payment_tool and agent from the project root.
+pythonpath = ["."]
