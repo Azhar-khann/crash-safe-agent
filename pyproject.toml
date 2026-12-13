@@ -5,6 +5,7 @@ description = "A runner for multi-step AI agents that continues from the last sa
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.168.0",
+    "openai>=3.68.0",
     "psycopg[binary]>=3.2",
     "python-dotenv>=1.0",
     "uvicorn>=0.56.0",
