@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 import httpx2
 import psycopg
 from dotenv import load_dotenv
+from langgraph.checkpoint.postgres import PostgresSaver
 
 from agent.crash import POINTS
 from agent.runner import LAST_STEP
@@ -64,7 +65,8 @@ def main():
 
     print(
         f"Crash test finished: {len(places)} runs "
-        f"(versions {', '.join(map(str, args.versions))}; "
+        f"({'version' if len(args.versions) == 1 else 'versions'} "
+        f"{', '.join(map(str, args.versions))}; "
         f"{args.repeats} {'repeat' if args.repeats == 1 else 'repeats'}; "
         f"{'fake' if args.fake_llm else 'real'} LLM) "
         f"in {time.monotonic() - started:.0f} s. Run ids {min(run_ids)} to {max(run_ids)}.\n"
@@ -92,7 +94,7 @@ def parse_args():
     parser.add_argument(
         "--reset",
         action="store_true",
-        help="empty runs, finished_steps, llm_calls and refunds first",
+        help="empty runs, finished_steps, llm_calls, refunds and LangGraph's checkpoints first",
     )
     return parser.parse_args()
 
@@ -115,9 +117,17 @@ def versions(text):
 
 
 def reset_tables(database_url):
-    # No RESTART IDENTITY: run ids keep counting up, so an id is never used twice.
+    # setup() first, so LangGraph's checkpoint tables always exist to be emptied.
+    # checkpoint_migrations is kept: it records which of those tables setup() made.
+    with PostgresSaver.from_conn_string(database_url) as checkpointer:
+        checkpointer.setup()
+    # No RESTART IDENTITY: run ids keep counting up, so a run id, and so a
+    # thread id, is never used twice.
     with psycopg.connect(database_url) as conn:
-        conn.execute("TRUNCATE runs, finished_steps, llm_calls, refunds")
+        conn.execute(
+            "TRUNCATE runs, finished_steps, llm_calls, refunds, "
+            "checkpoints, checkpoint_blobs, checkpoint_writes"
+        )
 
 
 def runs_has_rows(database_url):

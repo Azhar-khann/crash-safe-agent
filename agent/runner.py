@@ -29,7 +29,7 @@ LAST_STEP = 10
 def run(run_id, version, fake_llm):
     if version not in (1, 2, 3):
         raise ValueError(f"The runner handles versions 1 to 3, not {version}.")
-    requests = {request["customer"]: request for request in json.loads(REQUESTS_FILE.read_text())}
+    requests = load_requests()
     decide = fake_decide_refund if fake_llm else decide_refund
 
     for step in range(first_step(run_id, version), LAST_STEP + 1):
@@ -43,6 +43,11 @@ def run(run_id, version, fake_llm):
         if version in (2, 3):
             save_step(run_id, step)  # a row in finished_steps
         crash_point("after_save", step)
+
+
+def load_requests():
+    """The 10 refund requests, by customer number (step N handles customer N)."""
+    return {request["customer"]: request for request in json.loads(REQUESTS_FILE.read_text())}
 
 
 def first_step(run_id, version):

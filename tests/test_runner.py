@@ -9,7 +9,10 @@ import httpx2
 import psycopg
 import pytest
 from dotenv import load_dotenv
+from langgraph.checkpoint.postgres import PostgresSaver
 from psycopg import sql
+
+from agent.graph import thread_id
 
 load_dotenv()
 
@@ -50,6 +53,7 @@ def wait_until_answers(process):
 @pytest.fixture
 def new_run():
     run_ids = []
+    graph_run_ids = []
 
     def make(version, crash_step=1, crash_point="before_llm"):
         # A runs row needs a crash place. A start without --crash-at ignores it.
@@ -63,9 +67,16 @@ def new_run():
                 (version, crash_step, crash_point),
             ).fetchone()
         run_ids.append(run_id)
+        if version == 4:
+            graph_run_ids.append(run_id)
         return run_id
 
     yield make
+    if graph_run_ids:
+        # Version 4 runs leave checkpoints in LangGraph's tables, one thread per run.
+        with PostgresSaver.from_conn_string(os.environ["DATABASE_URL"]) as checkpointer:
+            for run_id in graph_run_ids:
+                checkpointer.delete_thread(thread_id(run_id))
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         for table in ("refunds", "llm_calls", "finished_steps"):
             conn.execute(
@@ -117,7 +128,7 @@ def count_rows(table, run_id):
     return count
 
 
-@pytest.mark.parametrize("version", [1, 2, 3])
+@pytest.mark.parametrize("version", [1, 2, 3, 4])
 def test_run_without_crash(payment_tool, new_run, version):
     run_id = new_run(version)
 
@@ -126,7 +137,8 @@ def test_run_without_crash(payment_tool, new_run, version):
     assert result.returncode == 0, result.stderr
     assert refunds_per_customer(run_id) == {customer: 1 for customer in CUSTOMERS}
     assert count_rows("llm_calls", run_id) == 10
-    assert count_rows("finished_steps", run_id) == (0 if version == 1 else 10)
+    # Only versions 2 and 3 use finished_steps; version 4 saves LangGraph checkpoints instead.
+    assert count_rows("finished_steps", run_id) == (10 if version in (2, 3) else 0)
     if version == 3:
         assert idempotency_keys(run_id) == [f"run-{run_id}-step-{step}" for step in CUSTOMERS]
     else:
@@ -153,3 +165,18 @@ def test_crash_at_step_5_after_refund(payment_tool, new_run, version, twice, llm
         customer: 2 if customer in twice else 1 for customer in CUSTOMERS
     }
     assert count_rows("llm_calls", run_id) == llm_calls
+
+
+def test_langgraph_saves_before_after_save(payment_tool, new_run):
+    # Crash version 4 at step 5, after_save: the checkpoint saved for the thread
+    # must already say next_step is 6, so the point really comes after the save.
+    run_id = new_run(4, crash_step=5, crash_point="after_save")
+
+    crashed = start_run(run_id, crash_at="5:after_save")
+    assert crashed.returncode == -signal.SIGKILL, crashed.stderr  # -9
+
+    with PostgresSaver.from_conn_string(os.environ["DATABASE_URL"]) as checkpointer:
+        saved = checkpointer.get_tuple({"configurable": {"thread_id": thread_id(run_id)}})
+    assert saved.checkpoint["channel_values"]["next_step"] == 6
+    # And step 6 hadn't started: only customers 1 to 5 were refunded.
+    assert refunds_per_customer(run_id) == {customer: 1 for customer in range(1, 6)}

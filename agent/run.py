@@ -33,11 +33,16 @@ def main():
     args = parser.parse_args()
 
     version = read_version(args.run_id)
-    if version == 4:
-        sys.exit("Version 4 (LangGraph) isn't built yet: it comes in task 7.")
     if args.crash_at:
         set_crash_at(*args.crash_at)
-    run(args.run_id, version, args.fake_llm)
+    if version == 4:
+        # Imported only here: LangGraph adds about 0.3 s to every start,
+        # which versions 1 to 3 don't need.
+        from agent import graph
+
+        graph.run(args.run_id, args.fake_llm)
+    else:
+        run(args.run_id, version, args.fake_llm)
 
 
 def crash_place(text):
