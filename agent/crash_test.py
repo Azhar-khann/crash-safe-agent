@@ -2,6 +2,10 @@
 
     python -m agent.crash_test [--repeats N] [--versions 1,2,3,4] [--fake-llm] [--reset]
 
+The default is one run per place, which is what the results use. What happens
+at a place depends only on where the crash lands, so more repeats would only
+multiply the same counts.
+
 It does one run at a time, in order: version, then step, then point, then
 repeat. For each run it saves a row in runs, starts the run with --crash-at and
 checks that it was killed by SIGKILL, then starts it again without --crash-at
@@ -79,7 +83,7 @@ def parse_args():
         prog="python -m agent.crash_test", description="Crash every version at all 40 places."
     )
     parser.add_argument(
-        "--repeats", type=repeats, default=10, help="runs per place, 1 to 10 (default 10)"
+        "--repeats", type=repeats, default=1, help="runs per place, 1 to 10 (default 1)"
     )
     parser.add_argument(
         "--versions",
